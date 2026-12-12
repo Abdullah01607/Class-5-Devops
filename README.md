@@ -85,3 +85,14 @@ sudo systemctl restart nginx
 ```
 
 **8. Open** `http://<EC2_PUBLIC_IP>` in your browser.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **502 Bad Gateway** | Gunicorn is not reachable. Check `sudo systemctl status flaskapp` and `sudo journalctl -u flaskapp -n 50`. |
+| Page does not load | Make sure port 80 is open in the security group and you use `http://`. |
+| Changed the code | `sudo systemctl restart flaskapp` |
+| Changed Nginx config | `sudo nginx -t && sudo systemctl reload nginx` |
+
+> We first used a Unix socket in the home folder and got a 502 because Nginx had no permission to read it. Switching Gunicorn to `127.0.0.1:8000` fixed it.
