@@ -96,3 +96,13 @@ sudo systemctl restart nginx
 | Changed Nginx config | `sudo nginx -t && sudo systemctl reload nginx` |
 
 > We first used a Unix socket in the home folder and got a 502 because Nginx had no permission to read it. Switching Gunicorn to `127.0.0.1:8000` fixed it.
+
+## Next steps
+
+- Add a domain and free HTTPS with Certbot:
+  ```bash
+  sudo apt install -y certbot python3-certbot-nginx
+  sudo certbot --nginx -d yourdomain.com
+  ```
+- Attach an Elastic IP so the server address stays the same.
+- Pull updates with `git pull` then `sudo systemctl restart flaskapp`.
