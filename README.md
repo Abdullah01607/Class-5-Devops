@@ -106,3 +106,7 @@ sudo systemctl restart nginx
   ```
 - Attach an Elastic IP so the server address stays the same.
 - Pull updates with `git pull` then `sudo systemctl restart flaskapp`.
+
+## Report
+
+A full step-by-step report with screenshots is in [`docs/Flask_EC2_Deployment_Report.docx`](docs/Flask_EC2_Deployment_Report.docx).
