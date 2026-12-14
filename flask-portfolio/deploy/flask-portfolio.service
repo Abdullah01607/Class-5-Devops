@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn instance to serve Flask Portfolio
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/flask-portfolio
+Environment="PATH=/home/ubuntu/flask-portfolio/venv/bin"
+Environment="SECRET_KEY=replace-with-a-strong-random-secret-key"
+ExecStart=/home/ubuntu/flask-portfolio/venv/bin/gunicorn -c /home/ubuntu/flask-portfolio/gunicorn.conf.py wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
