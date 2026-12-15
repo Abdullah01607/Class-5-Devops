@@ -151,3 +151,61 @@ sudo systemctl status nginx
    - Home page (`/`) loads with Bootstrap 5 styling
    - Projects page (`/projects`) filters categories cleanly
    - Contact page (`/contact`) validates invalid inputs and displays Flask flash messages on submission
+
+---
+
+## Docker Deployment (Alternative to Systemd + Host Nginx)
+
+The app can also run as two containers with Docker Compose:
+
+```text
+Browser ──► EC2 :80 ──► [nginx container] ──► [web container: Gunicorn + Flask :8000]
+```
+
+| File | Purpose |
+|---|---|
+| `Dockerfile` | Builds the Flask + Gunicorn image (Python 3.12 slim, non-root user, health check) |
+| `docker-compose.yml` | Runs the `web` and `nginx` services |
+| `deploy/nginx-docker.conf` | Nginx config that proxies to the `web` container |
+| `.env.example` | Template for the required `SECRET_KEY` (copy to `.env`) |
+
+### Run Locally
+
+```bash
+cp .env.example .env        # then set a real SECRET_KEY
+docker compose up -d --build
+```
+
+Open `http://localhost`.
+
+### Deploy on EC2 (Ubuntu)
+
+```bash
+# 1. Install Docker
+sudo apt update
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker ubuntu   # log out and back in afterwards
+
+# 2. If the systemd/Nginx setup above was used, free port 80
+sudo systemctl disable --now nginx flask-portfolio
+
+# 3. Get the code and create .env
+git clone <your-repo-url>
+cd <your-repo>/flask-portfolio
+echo "SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')" > .env
+
+# 4. Start
+docker compose up -d --build
+docker compose ps
+curl -I http://localhost/
+```
+
+Open `http://<EC2_PUBLIC_IP>`. Both containers restart automatically after a reboot (`restart: unless-stopped`).
+
+### Update After Code Changes
+
+```bash
+git pull
+docker compose up -d --build
+docker image prune -f
+```
