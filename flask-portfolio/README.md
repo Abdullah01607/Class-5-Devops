@@ -156,6 +156,8 @@ sudo systemctl status nginx
 
 ## Docker Deployment (Alternative to Systemd + Host Nginx)
 
+> **Read the LinkedIn post about this Docker deployment:** [**View on LinkedIn**](https://lnkd.in/p/e7hxwyiX)
+
 The app can also run as two containers with Docker Compose:
 
 ```text

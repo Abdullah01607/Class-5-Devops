@@ -1,6 +1,8 @@
 # Flask App on AWS EC2 with Nginx
 
-> **Read the LinkedIn post about this project:** [**View on LinkedIn**](https://lnkd.in/p/dMnea379)
+> **LinkedIn posts about this project:**
+> - **Part 2 (latest): Moving the app to Docker containers on EC2:** [**View on LinkedIn**](https://lnkd.in/p/e7hxwyiX)
+> - **Part 1: Deploying Flask on EC2 with Gunicorn, Nginx and systemd:** [**View on LinkedIn**](https://lnkd.in/p/dMnea379)
 
 A simple Flask app deployed on an AWS EC2 (Ubuntu) server using **Gunicorn** and **Nginx**.
 
