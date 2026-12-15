@@ -8,6 +8,8 @@ A simple Flask app deployed on an AWS EC2 (Ubuntu) server using **Gunicorn** and
 Browser  ->  Nginx (port 80)  ->  Gunicorn (127.0.0.1:8000)  ->  Flask app
 ```
 
+> **Containerized version:** the [`flask-portfolio/`](flask-portfolio/) folder holds a full portfolio site that runs on EC2 with **Docker Compose** (Gunicorn container + Nginx container). See its [README](flask-portfolio/README.md#docker-deployment-alternative-to-systemd--host-nginx) for the Docker deployment steps.
+
 ## Pages
 
 | Route | What it does |
